@@ -1,0 +1,7 @@
+{
+  "name": "zhaorui-lin-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal academic homepage of Zhaorui Lin",
+  "scripts": { "build": "node build.mjs" }
+}

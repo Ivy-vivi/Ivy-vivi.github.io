@@ -1,0 +1,105 @@
+/* Adapted from AlexanderTsui/AlexanderTsui.github.io. MIT license: ../LICENSE. */
+:root {
+  --homepage-bg: #f3f5f8;
+  --homepage-card: #fff;
+  --homepage-ink: #26343e;
+  --homepage-muted: #5d6973;
+  --homepage-border: #dce4ea;
+  --homepage-accent: #224b8d;
+  --homepage-accent-soft: rgba(34, 75, 141, .09);
+  color-scheme: light;
+  font-size: 18px;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding-top: 70px; background: var(--homepage-bg); color: var(--homepage-ink); font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; line-height: 1.62; }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("space-grotesk-latin.woff2") format("woff2"); }
+a { color: var(--homepage-accent); text-underline-offset: .18em; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 3px solid var(--homepage-accent); outline-offset: 4px; border-radius: 2px; }
+p { margin: 0 0 1rem; }
+h1, h2, h3 { line-height: 1.35; }
+strong { font-weight: 700; }
+.masthead { position: fixed; top: 0; width: 100%; z-index: 20; background: #469ce5; border-bottom: 1px solid rgba(16,72,115,.32); box-shadow: 0 2px 12px rgba(16,72,115,.16); }
+.masthead__inner-wrap { max-width: 1280px; margin-inline: auto; padding: .5rem; }
+.site-nav__links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; padding: 6px 8px; margin: 0; list-style: none; }
+.site-nav__links a { display: inline-flex; position: relative; padding: .1em .6em; min-height: 36px; align-items: center; border-radius: 6px; color: #102f49; font-size: 21px; font-weight: 600; text-decoration: none; transition: background .18s; }
+.site-nav__links a:hover, .site-nav__links a[aria-current] { background: rgba(255,255,255,.22); }
+.site-nav__links a[aria-current]::after { content: ""; position: absolute; bottom: -3px; left: .6em; right: .6em; height: 3px; background: #123f64; border-radius: 3px; }
+.site-nav__links a:focus-visible { outline-color: #123f64; }
+#main { display: flex; align-items: flex-start; gap: clamp(2.2rem,5vw,4.8rem); width: 100%; max-width: 1480px; margin: 2.2rem auto 0; padding: 0 2rem; }
+.sidebar { position: sticky; top: 5.4rem; flex: 0 0 220px; max-width: 220px; }
+.profile { display: flex; flex-wrap: wrap; }
+.author__avatar { width: 104px; height: 104px; display: grid; place-items: center; border-radius: 50%; background: #224b8d; color: #fff; font-size: 2rem; font-weight: 600; letter-spacing: -.06em; box-shadow: 0 7px 18px rgba(27,57,80,.14); }
+.author__content { flex: 1 1 100%; }
+.author__name { margin: .85rem 0 .4rem; font-size: 1.35rem; font-weight: 700; }
+.author__name span { display: block; margin-top: .3rem; font-size: 1.05rem; font-weight: 500; letter-spacing: .08em; }
+.author__bio { color: var(--homepage-muted); font-size: .94rem; line-height: 1.45; margin-bottom: .75rem; }
+.author__direction { flex: 1 1 100%; margin: .3rem 0 .8rem; color: var(--homepage-muted); font-size: .9rem; line-height: 1.55; }
+.author__location { display: flex; align-items: center; gap: .4rem; font-size: .85rem; color: var(--homepage-muted); }
+.author__urls { display: flex; flex-wrap: wrap; gap: 1rem; flex: 1 1 100%; margin: .6rem 0 0; padding: 0; list-style: none; }
+.author__urls a { display: inline-flex; align-items: center; gap: .35rem; min-height: 40px; font-size: .86rem; text-decoration: none; }
+.author__urls a:hover { text-decoration: underline; }
+.icon, .section-icon, .robot-icon { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.page { flex: 1 1 0; min-width: 0; padding-bottom: 1rem; }
+.page section { scroll-margin-top: 100px; }
+.page h2 { display: flex; align-items: center; gap: .5em; font-size: 1.4rem; margin: 2.4rem 0 .8rem; font-weight: 700; }
+.page section:first-child h2 { margin-top: 0; }
+.section-icon { color: var(--homepage-accent); font-size: .86em; opacity: .85; }
+.home-callout { border-left: 3px solid var(--homepage-accent); background: var(--homepage-accent-soft); border-radius: 0 6px 6px 0; padding: .72rem .95rem; margin: 1.2rem 0 1.7rem; overflow-wrap: anywhere; }
+.home-news, .award-list { margin: .7rem 0; padding-left: 1.25rem; }
+.home-news li, .award-list li { padding-left: .1rem; margin-bottom: .65rem; }
+time, .date { color: var(--homepage-accent); font-variant-numeric: tabular-nums; font-weight: 600; }
+.entity-card { display: flex; align-items: flex-start; gap: 1rem; margin: 1.05rem 0; padding: 1.1rem; border: 1px solid var(--homepage-border); border-radius: 10px; background: var(--homepage-card); box-shadow: 0 6px 18px rgba(27,57,80,.06); }
+.entity-card > div:last-child { min-width: 0; }
+.entity-logo { display: flex; align-items: center; justify-content: center; flex: 0 0 70px; width: 70px; height: 70px; border-radius: 9px; background: #1e4f7c; color: #fff; font-size: .9rem; font-weight: 700; letter-spacing: .04em; }
+.robot-icon { width: 36px; height: 36px; }
+.entity-logo--image { background: #fff; border: 1px solid var(--homepage-border); padding: .25rem; overflow: hidden; }
+.entity-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.entity-card h3, .skill-grid h3 { margin: 0 0 .28rem; font-size: 1rem; }
+.entity-card p { font-size: .92rem; margin: .45rem 0 0; }
+.entity-card .entity-meta { color: var(--homepage-muted); font-size: .84rem; }
+.award-note { color: var(--homepage-accent); font-weight: 600; }
+.academic-record { line-height: 1.9; }
+.academic-record span { padding: 0 .25rem; color: var(--homepage-muted); }
+.skill-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .85rem; margin: 1rem 0 1.5rem; }
+.skill-grid > div { border: 1px solid var(--homepage-border); border-radius: 10px; padding: .9rem; background: var(--homepage-card); }
+.skill-grid p { margin: .4rem 0 0; font-size: .9rem; }
+.homepage-footer { margin-top: 2.4rem; padding: 1.4rem 0; border-top: 1px solid var(--homepage-border); color: var(--homepage-muted); font-size: .8rem; text-align: center; }
+.homepage-footer p { margin: .3rem 0; }
+.skip-link { position: fixed; top: -100px; left: 1rem; z-index: 100; padding: .6rem 1rem; background: #fff; }
+.skip-link:focus { top: .5rem; }
+@media (max-width: 1100px) { #main { padding-inline: 1.25rem; gap: 2rem; } .sidebar { flex-basis: 205px; } }
+@media (max-width: 924px) {
+  #main { display: block; margin-top: 1.4rem; }
+  .sidebar { position: static; max-width: none; margin-bottom: 1.8rem; }
+  .profile { align-items: center; gap: 0 .9rem; }
+  .author__avatar { width: 82px; height: 82px; font-size: 1.7rem; }
+  .author__content { flex: 1 1 180px; }
+  .author__name { margin: 0 0 .4rem; }
+  .author__name span { display: inline; margin-left: .5rem; }
+  .author__bio { margin-bottom: 0; }
+  .author__bio br { display: none; }
+  .author__direction { margin-top: 1rem; margin-bottom: .25rem; }
+  .desktop-break { display: none; }
+  .author__urls { flex: 0 1 auto; margin: .1rem 0 .1rem .3rem; }
+}
+@media (max-width: 640px) {
+  :root { font-size: 16px; }
+  body { padding-top: 100px; }
+  .masthead__inner-wrap { padding: .35rem .5rem; }
+  .site-nav__links { gap: 1px 4px; padding: 0; }
+  .site-nav__links li { flex: 0 0 calc(33.333% - 4px); text-align: center; }
+  .site-nav__links a { justify-content: center; font-size: .93rem; min-height: 40px; padding: .2em .4em; }
+  #main { padding-inline: 1rem; margin-top: 1rem; }
+  .page section { scroll-margin-top: 112px; }
+  .page h2 { font-size: 1.35rem; margin-top: 2rem; }
+  .entity-card { display: block; padding: 1rem; }
+  .entity-logo { width: 58px; height: 58px; margin-bottom: .75rem; }
+  .entity-card p, .skill-grid p { font-size: 1rem; }
+  .entity-card .entity-meta, .homepage-footer { font-size: .88rem; }
+  .skill-grid { grid-template-columns: 1fr; }
+  .author__name span { display: block; margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } * { transition: none !important; } }
