@@ -24,4 +24,21 @@ for (const value of ['林照芮', '3.98 / 4.3', '92.27 / 100', '2 / 265', '562',
 mkdirSync(resolve(root, 'dist'), { recursive: true });
 for (const file of ['index.html', '.nojekyll', 'LICENSE']) copyFileSync(resolve(root, file), resolve(root, 'dist', file));
 cpSync(resolve(root, 'assets'), resolve(root, 'dist/assets'), { recursive: true });
-console.log('Static build complete: content, anchors, and local assets verified.');
+// The interactive GRASE demo is deployed under the same Pages site.
+const gameRoot = resolve(root, 'grase');
+const gameHtml = readFileSync(resolve(gameRoot, 'index.html'), 'utf8');
+for (const [, path] of gameHtml.matchAll(/(?:src|href)="([^"#]+)"/g)) {
+  if (/^(?:https?:|mailto:)/.test(path)) continue;
+  if (!existsSync(resolve(gameRoot, path.split('?')[0]))) throw new Error(`Missing game asset: ${path}`);
+}
+const librarySource = readFileSync(resolve(gameRoot, 'library.js'), 'utf8');
+const library = JSON.parse(librarySource.split('window.GAME_LIBRARY = ')[1].trim().replace(/;$/, ''));
+if (library.pairs.length < 5) throw new Error('The GRASE game requires at least five image pairs');
+if (new Set(library.pairs.map(pair => pair.id)).size !== library.pairs.length) throw new Error('Duplicate game image pairs');
+for (const pair of library.pairs) {
+  for (const path of [pair.real, pair.render]) {
+    if (!existsSync(resolve(gameRoot, path))) throw new Error(`Missing game image: ${path}`);
+  }
+}
+cpSync(gameRoot, resolve(root, 'dist/grase'), { recursive: true });
+console.log(`Static build complete: homepage and GRASE game verified (${library.pairs.length} pairs).`);

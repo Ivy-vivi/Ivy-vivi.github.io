@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ec">
+  <meta name="description" content="GRASE · 从真实到仿真。猜猜哪个是真的？五道图片挑战，亲眼看看 GRASE 的场景重建。">
+  <title>GRASE · 猜猜哪个是真的？</title>
+  <link rel="canonical" href="https://ivy-vivi.github.io/grase/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GRASE · 猜猜哪个是真的？">
+  <meta property="og:description" content="一张真实，一张 GRASE。5 道趣味挑战，看看你能找出几张真实照片。">
+  <meta property="og:url" content="https://ivy-vivi.github.io/grase/">
+  <meta property="og:image" content="https://ivy-vivi.github.io/grase/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=3a5d9f807e">
+  <link rel="stylesheet" href="home.css?v=3f29d86673">
+  <script src="library.js?v=79c7e20e53" defer></script>
+  <script src="app.js?v=e39c6418b9" defer></script>
+</head>
+<body data-screen="home">
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 1-5 5 1.2 7-6.2-3.3L5.8 22 7 14.5l-5-5 7-1z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M8 16c0-3-3-3-3-7a7 7 0 0 1 14 0c0 4-3 4-3 7zm1 4h6m-5 3h4"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 0 6 6m0-6-6 6"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M20 7h-6m6 0V1m0 6a9 9 0 1 0 1 9"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v3a4 4 0 0 0 5 4m9-7h4v3a4 4 0 0 1-5 4m-4 2v6m-5 1h10"/></symbol>
+  </svg>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="GRASE，回到首页">
+        <img src="assets/favicon.svg" width="43" height="43" alt="">
+        <span>GRASE<small>REALITY, REIMAGINED.</small></span>
+      </a>
+      <div class="header-actions">
+        <span class="best-pill"><svg class="icon"><use href="#i-trophy"/></svg> 最高纪录 <b id="best-score">—</b></span>
+        <button class="text-button rules-trigger" type="button">怎么玩 <span class="question-mark">?</span></button>
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="开启音效" aria-pressed="false" title="开启音效"><svg class="icon"><use href="#i-mute"/></svg></button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section id="home-screen" class="screen home-screen" aria-labelledby="home-title">
+        <div class="grase-poster">
+          <div class="poster-heading">
+            <span class="poster-kicker"><i></i> 从真实，到仿真 <i></i></span>
+            <h1 id="home-title" class="grase-wordmark">GRASE<span class="wordmark-spark" aria-hidden="true">✳</span></h1>
+            <h2 class="poster-title">猜猜哪个是<span>真的<svg viewBox="0 0 145 13" aria-hidden="true"><path d="M3 8Q68 0 142 7M14 12q60-7 119-2"/></svg></span>？</h2>
+            <p class="poster-subtitle">一张真实，一张 GRASE。相信你的眼睛。</p>
+          </div>
+          <div class="poster-stage" aria-hidden="true">
+            <div class="poster-orbit"></div>
+            <span class="poster-doodle doodle-left">✧</span><span class="poster-doodle doodle-right">✦</span>
+            <div class="poster-photo poster-photo-a"><span class="photo-tape"></span><img id="preview-a" alt="" width="960" height="540" fetchpriority="high"><div class="poster-photo-caption"><b>A</b><span>是这一张？</span><svg class="icon"><use href="#i-eye"/></svg></div></div>
+            <div class="poster-photo poster-photo-b"><span class="photo-tape"></span><img id="preview-b" alt="" width="960" height="540" fetchpriority="high"><div class="poster-photo-caption"><b>B</b><span>还是这一张？</span><svg class="icon"><use href="#i-eye"/></svg></div></div>
+            <span class="reality-sticker">REAL<br><b>OR NOT?</b><svg class="icon"><use href="#i-star"/></svg></span>
+            <div class="poster-mascot"><span>让我看看！</span><img src="assets/detective.svg" alt="" width="340" height="350"></div>
+            <svg class="poster-arrow" viewBox="0 0 125 63"><path d="M4 7q85-4 80 29t-16 4q2-12 40 5m-15-15 16 16-20 8"/></svg>
+          </div>
+          <div class="poster-action">
+            <button class="primary-button" id="start-game" type="button">开始挑战 <svg class="icon"><use href="#i-arrow"/></svg></button>
+            <p><span>5 题</span><i>·</i><span>答对 +20</span><i>·</i><span>猜错不扣分</span></p>
+            <p id="library-error" class="error-message" hidden>图片库未能加载，请刷新页面重试。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="play-screen" class="screen play-screen" aria-labelledby="round-title" hidden>
+        <div class="round-topline">
+          <span class="eyebrow">观察力挑战 <span class="eyebrow-slash">/</span> <span id="round-count">第 1 / 5 题</span></span>
+          <div class="score-pill"><svg class="icon"><use href="#i-star"/></svg> 本局得分 <strong id="live-score">0</strong><span>分</span></div>
+        </div>
+        <ol class="progress-track" id="progress-track" aria-label="答题进度"></ol>
+        <div class="round-heading">
+          <div><span class="little-label" id="scene-name">寻找真实的那一张</span><h2 id="round-title" tabindex="-1">哪一张是<span class="green-word">真实照片</span>？</h2><p>仔细看一看，点击图片，做出你的选择。</p></div>
+          <div class="round-mascot"><img src="assets/detective.svg" alt=""><span>我陪你一起找！</span></div>
+        </div>
+        <div class="choice-grid" id="choice-grid">
+          <article class="choice-wrap">
+            <button class="choice-card" type="button" data-side="0" aria-label="选择图片 A 为真实照片" disabled>
+              <div class="choice-image"><img id="image-a" alt="候选图片 A"><span class="choice-letter">A</span><span class="answer-stamp" aria-hidden="true"></span></div>
+              <div class="choice-caption"><span class="choice-label">我选这一张</span><span class="choice-circle"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+            </button>
+            <button class="zoom-button" type="button" data-zoom="0" disabled><svg class="icon"><use href="#i-zoom"/></svg> 放大图片 A</button>
+          </article>
+          <div class="versus" aria-hidden="true">OR</div>
+          <article class="choice-wrap">
+            <button class="choice-card" type="button" data-side="1" aria-label="选择图片 B 为真实照片" disabled>
+              <div class="choice-image"><img id="image-b" alt="候选图片 B"><span class="choice-letter">B</span><span class="answer-stamp" aria-hidden="true"></span></div>
+              <div class="choice-caption"><span class="choice-label">我选这一张</span><span class="choice-circle"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+            </button>
+            <button class="zoom-button" type="button" data-zoom="1" disabled><svg class="icon"><use href="#i-zoom"/></svg> 放大图片 B</button>
+          </article>
+        </div>
+        <div class="round-bottom">
+          <div class="hint-area"><button type="button" class="hint-button" id="hint-toggle" aria-expanded="false" aria-controls="hint-text"><svg class="icon"><use href="#i-bulb"/></svg> 给我一点小提示</button><p id="hint-text" hidden></p></div>
+          <span class="keyboard-note">也可以按 <kbd>A</kbd> 或 <kbd>B</kbd> 选择</span>
+        </div>
+        <div id="loading-status" class="loading-status" role="status">正在准备两张图片…</div>
+        <div id="image-error" class="image-error" hidden><p>图片暂时没加载出来，再试一次就好。本题还没有计分。</p><button type="button" class="secondary-button" id="retry-images">重新加载</button></div>
+        <div class="answer-feedback" id="answer-feedback" hidden>
+          <div class="feedback-copy" role="status"><span class="feedback-icon" id="feedback-icon"></span><div><h3 id="feedback-title"></h3><p id="feedback-detail"></p></div><strong id="earned-score"></strong></div>
+          <button class="primary-button" type="button" id="next-round">下一题 <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+      </section>
+
+      <section id="result-screen" class="screen result-screen" aria-labelledby="result-title" hidden>
+        <div class="result-heading"><span class="eyebrow">挑战完成 · 你的观察力报告</span><h2 id="result-title" tabindex="-1">真相，被你发现啦！</h2><p id="result-message"></p></div>
+        <div class="result-card">
+          <span class="certificate-tag">GRASE · 观察力认证</span>
+          <div class="result-main">
+            <div class="result-character"><img src="assets/detective.svg" alt="小侦探举起放大镜庆祝"><span id="result-badge">细节侦探</span></div>
+            <div class="score-visual">
+              <svg class="score-ring" viewBox="0 0 220 220" role="img" aria-label="最终分数"><circle class="ring-track" cx="110" cy="110" r="91"/><circle id="ring-fill" class="ring-fill" cx="110" cy="110" r="91"/></svg>
+              <div class="score-center"><span>本次挑战得分</span><div><strong id="final-score">0</strong><b>分</b></div><small>满分 100 分</small></div>
+            </div>
+            <div class="result-stats"><div><span>正确识别</span><strong><b id="correct-count">0</b><small> / 5 题</small></strong></div><div><span>本机最高纪录</span><strong><b id="result-best">0</b><small> 分</small></strong></div><span id="personal-best" class="personal-best" hidden>✦ 新纪录，给自己鼓个掌！</span></div>
+          </div>
+          <div class="round-recap" id="round-recap" aria-label="每题得分"></div>
+          <p class="score-explanation">每找对一张真实照片，收集 20 分。每一次观察，都有收获。</p>
+        </div>
+        <div class="result-actions"><button class="primary-button" type="button" id="play-again"><svg class="icon"><use href="#i-repeat"/></svg> 再来一局</button><button class="secondary-button" type="button" id="review-toggle" aria-expanded="false" aria-controls="review-panel"><svg class="icon"><use href="#i-eye"/></svg> 看看本局答案</button><button type="button" class="text-button" id="back-home">回到首页</button></div>
+        <div id="review-panel" class="review-panel" hidden><h3>让每一次观察，都有答案。</h3><p>绿色标记的是真实照片，另一张是电脑渲染。标有“你的选择”的是本题作答。</p><div id="review-list"></div></div>
+      </section>
+    </main>
+    <footer class="site-footer"><span>GRASE <i>✦</i> REALITY, REIMAGINED.</span><span>真实与仿真的距离，交给你的眼睛。</span></footer>
+  </div>
+  <dialog id="rules-dialog" class="rules-dialog" aria-labelledby="rules-title">
+    <button type="button" class="icon-button close-dialog" aria-label="关闭玩法说明"><svg class="icon"><use href="#i-close"/></svg></button>
+    <span class="eyebrow">给好奇的你</span><h2 id="rules-title">小侦探，准备好了吗？</h2>
+    <ol class="dialog-rules"><li><b>每局 5 题</b><p>从精选图库随机抽取 5 对图片，同一局不会重复。每题一张原始照片、一张渲染图，左右位置随机。</p></li><li><b>点选真实照片</b><p>点击图片或按键盘 A / B 作答。可以放大观察，也可以查看不扣分的小提示。没有时间限制。</p></li><li><b>每题只计分一次</b><p>猜对得 20 分，猜错得 0 分。作答后揭晓答案，点击“下一题”继续，5 题结束后查看成绩。</p></li></ol>
+    <p class="local-record-note">最高纪录只保存在当前浏览器中。</p><button type="button" class="primary-button close-dialog">明白啦 <svg class="icon"><use href="#i-check"/></svg></button>
+  </dialog>
+  <dialog id="zoom-dialog" class="zoom-dialog" aria-labelledby="zoom-title"><div class="zoom-header"><h2 id="zoom-title">图片 A · 放大观察</h2><button type="button" class="icon-button close-dialog" aria-label="关闭放大图片"><svg class="icon"><use href="#i-close"/></svg></button></div><img id="zoom-image" alt="放大的候选图片"><p>留意材质、光影和物体边缘。按 Esc 或点击关闭，返回作答。</p></dialog>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+  <noscript><div class="noscript-notice">这个小游戏需要启用 JavaScript 才能随机抽题和计分，请在浏览器设置中开启。</div></noscript>
+</body>
+</html>

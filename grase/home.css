@@ -1,0 +1,56 @@
+/* GRASE's poster-like landing page. The game keeps its existing layout. */
+body { background-color: #f8f6ed; }
+.site-shell { max-width: 1320px; padding-left: 52px; padding-right: 52px; }
+.site-header { height: 88px; }
+.brand { font-family: Arial, "Reality Sans", sans-serif; font-size: 25px; font-weight: 900; letter-spacing: -.8px; gap: 10px; }
+.brand small { font-size: 7px; letter-spacing: 1.3px; }
+.brand img { width: 36px; height: 36px; }
+body[data-screen="home"] .best-pill { display: none; }
+.home-screen { position: relative; }
+.grase-poster { position: relative; text-align: center; padding: 32px 0 29px; isolation: isolate; }
+.poster-heading { position: relative; z-index: 1; }
+.poster-kicker { display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-size: 11px; color: #697b60; letter-spacing: 5px; }
+.poster-kicker i { width: 20px; height: 1px; background: #a8b196; display: inline-block; }
+.grase-wordmark { font-family: "Arial Black", "DejaVu Sans", Arial, sans-serif; font-weight: 900; font-size: clamp(112px, 14.2vw, 196px); line-height: 1.02; letter-spacing: -.078em; color: #2b493b; margin: 12px auto 6px; width: max-content; max-width: 100%; position: relative; padding-right: .05em; }
+.wordmark-spark { position: absolute; font-family: "Reality Sans", sans-serif; font-size: 48px; font-weight: 400; color: #cc8958; right: -66px; top: 9px; transform: rotate(12deg); }
+.poster-title { font-size: 32px; letter-spacing: 3px; font-weight: 800; margin-top: 3px; }
+.poster-title>span { position: relative; z-index: 0; }
+.poster-title>span::before { content: ""; position: absolute; inset: 45% -4px 0; z-index: -1; background: #eadb8e; transform: rotate(-3deg); border-radius: 25% 12% 35% 15%; }
+.poster-title svg { position: absolute; left: -4px; bottom: -6px; width: calc(100% + 5px); height: 9px; fill: none; stroke: #a99c59; stroke-width: 2; stroke-linecap: round; }
+.poster-subtitle { color: #8a907e; font-size: 12px; letter-spacing: 2px; margin-top: 16px; }
+.poster-stage { position: relative; width: 100%; max-width: 1090px; height: 332px; margin: 30px auto 0; }
+.poster-orbit { position: absolute; z-index: -1; width: 88%; height: 365px; border-radius: 50%; background: #e8ecda; top: -24px; left: 6%; transform: rotate(-4deg); }
+.poster-orbit::after { content: ""; position: absolute; inset: -17px -20px; border: 1px dashed #cbd3b8; border-radius: 50%; }
+.poster-photo { position: absolute; width: 43%; max-width: 440px; background: #fffef9; border: 1.5px solid #52644d; border-radius: 5px; padding: 10px 10px 0; box-shadow: 4px 7px 0 #263e3014, 0 10px 20px #3042340a; }
+.poster-photo>img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border: 1px solid #dce0d2; border-radius: 2px; background: #d9dfc9; }
+.poster-photo-a { left: 7.5%; top: 11px; transform: rotate(-7deg); }
+.poster-photo-b { right: 7.5%; top: 11px; transform: rotate(7deg); }
+.poster-photo-caption { display: flex; align-items: center; gap: 11px; padding: 10px 3px; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+.poster-photo-caption b { display: inline-flex; align-items: center; justify-content: center; border: 1px solid #4f634c; border-radius: 50%; width: 25px; height: 25px; background: #e5ebd7; font-size: 13px; }
+.poster-photo-b .poster-photo-caption b { background: #f3ddb7; }
+.poster-photo-caption .icon { margin-left: auto; width: 19px; color: #8c9980; }
+.photo-tape { position: absolute; z-index: 2; top: -11px; left: calc(50% - 34px); width: 68px; height: 24px; background: #e4dcbac9; transform: rotate(4deg); clip-path: polygon(3% 0,100% 4%,97% 100%,0 93%); }
+.poster-photo-b .photo-tape { background: #d6debbd9; transform: rotate(-7deg); }
+.reality-sticker { position: absolute; z-index: 3; top: -34px; right: 1.4%; width: 108px; height: 108px; display: flex; align-items: center; justify-content: center; flex-direction: column; background: #f0cf70; color: #564a2e; border: 1.5px solid #af9650; border-radius: 50%; font-family: "DejaVu Sans", Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2px; line-height: 1.6; transform: rotate(14deg); box-shadow: 3px 4px 0 #bca15020; outline: 1px dashed #a28b51; outline-offset: -8px; }
+.reality-sticker b { font-size: 13px; letter-spacing: .5px; }.reality-sticker .icon { width: 15px; height: 15px; margin-top: 4px; }
+.poster-mascot { position: absolute; width: 163px; bottom: -20px; left: calc(50% - 81.5px); z-index: 4; }
+.poster-mascot img { width: 100%; height: auto; filter: drop-shadow(1px 4px 0 #2b493b0b); animation: bob 5s ease-in-out infinite; }
+.poster-mascot>span { position: absolute; z-index: 2; font-size: 10px; font-weight: 650; background: #fffdf5; border: 1px solid #607154; border-radius: 14px 14px 14px 0; padding: 6px 10px; top: 17px; left: -47px; transform: rotate(-7deg); }
+.poster-doodle { position: absolute; color: #7e9268; font-size: 46px; font-family: "Reality Sans", sans-serif; }.doodle-left { left: -.2%; top: 80px; transform: rotate(-9deg); }.doodle-right { right: -.5%; top: 192px; color: #bf8766; font-size: 34px; }
+.poster-arrow { position: absolute; width: 105px; height: 56px; bottom: -21px; right: 19%; fill: none; stroke: #8c977b; stroke-width: 1.6; stroke-linecap: round; transform: rotate(22deg); }
+.poster-action { position: relative; z-index: 5; margin-top: 28px; }
+.poster-action>.primary-button { min-width: 246px; min-height: 58px; padding: 13px 26px; border-radius: 13px; font-size: 17px; letter-spacing: 2px; background: #355b43; box-shadow: 0 5px 0 #203d2b; gap: 40px; }
+.poster-action>.primary-button:hover { background: #426d4e; }
+.poster-action>.primary-button .icon { width: 25px; height: 25px; }
+.poster-action>p { display: flex; justify-content: center; gap: 13px; color: #969b85; font-size: 10px; margin-top: 17px; letter-spacing: 1px; }
+.poster-action>p>i { font-style: normal; color: #b5baa6; }
+.site-footer { padding: 20px 0; font-size: 9px; }.site-footer span:last-child { letter-spacing: 1.4px; }
+@media (min-width: 1500px) { .grase-poster { padding-top: 40px; }.poster-stage { margin-top: 36px; }.poster-action { margin-top: 36px; } }
+@media (max-width: 1050px) {
+  .site-shell { padding-left: 32px; padding-right: 32px; }.grase-wordmark { font-size: 160px; }.poster-stage { height: 290px; }.poster-photo { width: 44%; }.poster-photo-a { left: 5%; }.poster-photo-b { right: 5%; }.poster-mascot { width: 147px; left: calc(50% - 73.5px); bottom: -6px; }.poster-orbit { height: 320px; }.reality-sticker { width: 90px; height: 90px; font-size: 10px; right: 0; }.reality-sticker b { font-size: 11px; }.poster-action { margin-top: 23px; }.poster-arrow { right: 13%; }.wordmark-spark { right: -48px; font-size: 35px; }
+}
+@media (max-width: 740px) {
+  .site-shell { padding-left: 22px; padding-right: 22px; }.site-header { height: 76px; }.brand { font-size: 23px; }.brand img { width: 32px; height: 32px; }.brand small { font-size: 6px; letter-spacing: 1px; }.header-actions { gap: 12px; }.grase-poster { padding-top: 31px; padding-bottom: 27px; }.poster-kicker { font-size: 10px; letter-spacing: 4px; }.grase-wordmark { font-size: clamp(86px, 21vw, 147px); margin-top: 16px; margin-bottom: 12px; }.wordmark-spark { font-size: 25px; top: -9px; right: -18px; }.poster-title { font-size: 24px; letter-spacing: 1px; }.poster-subtitle { font-size: 10px; letter-spacing: .9px; margin-top: 13px; }.poster-stage { height: 302px; margin-top: 36px; }.poster-photo { padding: 6px 6px 0; width: 67%; max-width: 320px; border-radius: 4px; }.poster-photo-a { top: 0; left: 1.5%; transform: rotate(-9deg); z-index: 1; }.poster-photo-b { top: 109px; right: 1.5%; transform: rotate(8deg); z-index: 2; }.poster-photo-caption { gap: 7px; padding: 7px 2px; font-size: 9px; letter-spacing: .5px; }.poster-photo-caption b { width: 20px; height: 20px; font-size: 10px; }.poster-photo-caption .icon { width: 15px; height: 15px; }.photo-tape { width: 49px; height: 18px; left: calc(50% - 24.5px); top: -8px; }.poster-orbit { height: 260px; width: 86%; top: 15px; left: 7%; }.poster-orbit::after { inset: -10px -8px; }.reality-sticker { width: 78px; height: 78px; right: 1%; top: -9px; z-index: 3; font-size: 9px; }.reality-sticker b { font-size: 10px; }.reality-sticker .icon { height: 12px; width: 12px; margin-top: 0; }.poster-mascot { left: 0; width: 132px; bottom: -8px; }.poster-mascot>span { left: -1px; top: 11px; font-size: 8px; padding: 5px 8px; }.poster-doodle.doodle-left { display: none; }.poster-doodle.doodle-right { top: 70px; right: -2px; font-size: 23px; }.poster-arrow { display: none; }.poster-action { margin-top: 27px; }.poster-action>.primary-button { width: min(100%, 280px); min-height: 54px; font-size: 15px; justify-content: space-between; padding-left: 34px; padding-right: 34px; }.poster-action>p { font-size: 9px; gap: 10px; margin-top: 18px; }.site-footer { padding-top: 18px; padding-bottom: 20px; gap: 9px; }.site-footer span:last-child { font-size: 8px; }.site-footer span:first-child { font-size: 8px; }
+}
+@media (min-width: 500px) and (max-width: 740px) { .poster-stage { max-width: 480px; height: 351px; }.poster-photo-b { top: 135px; }.poster-mascot { width: 158px; }.poster-orbit { height: 320px; } }
+@media (max-width: 370px) { .site-shell { padding-left: 17px; padding-right: 17px; }.grase-wordmark { font-size: 79px; }.wordmark-spark { font-size: 20px; right: -16px; }.poster-title { font-size: 21px; }.poster-stage { height: 270px; }.poster-photo { width: 69%; }.poster-photo-b { top: 97px; }.poster-mascot { width: 116px; }.poster-orbit { height: 238px; }.reality-sticker { width: 68px; height: 68px; right: -3px; top: -7px; font-size: 8px; }.reality-sticker b { font-size: 9px; } }
